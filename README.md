@@ -1,10 +1,10 @@
-# PHPStan support for turnout/turnout
+# PHPStan support for turnout/pipeline
 
 PHPStan works out which errors a pipeline can end with, whether every one is handled, and whether a
 step that says it throws nothing really does not. Install it beside the library:
 
 ```sh
-composer require turnout/turnout
+composer require turnout/pipeline
 composer require --dev turnout/phpstan-extension
 ```
 

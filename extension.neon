@@ -1,4 +1,4 @@
-# PHPStan support for turnout/turnout. Picked up by phpstan/extension-installer with the two
+# PHPStan support for turnout/pipeline. Picked up by phpstan/extension-installer with the two
 # extensions it builds on; by hand, include all three:
 #   vendor/turnout/phpstan-utility-types/extension.neon   Exclude, TemplateTypes, IntersectionOf
 #   vendor/turnout/phpstan-no-throw/extension.neon        @throws void or an attribute; DeclaredThrows
@@ -7,4 +7,4 @@
 parameters:
     noThrow:
         attributes:
-            - Turnout\NoThrow
+            - Turnout\Pipeline\NoThrow
