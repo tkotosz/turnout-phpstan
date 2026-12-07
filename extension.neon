@@ -1,0 +1,10 @@
+# PHPStan support for pipeline/pipeline. Picked up by phpstan/extension-installer with the two
+# extensions it builds on; by hand, include all three:
+#   vendor/pipeline/phpstan-utility-types/extension.neon   Exclude, TemplateTypes, IntersectionOf
+#   vendor/pipeline/phpstan-no-throw/extension.neon        @throws void or an attribute; DeclaredThrows
+#   vendor/pipeline/phpstan-extension/extension.neon       this file
+# The library's types are in its PHPDoc; what it adds here is its attribute.
+parameters:
+    noThrow:
+        attributes:
+            - Pipeline\NoThrow
