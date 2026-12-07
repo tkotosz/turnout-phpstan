@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pipeline\PHPStan\Extension\Tests;
+namespace Turnout\PHPStan\Extension\Tests;
 
 use PHPStan\Testing\TypeInferenceTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -25,8 +25,8 @@ final class PipelineTypesTest extends TypeInferenceTestCase
     public static function getAdditionalConfigFiles(): array
     {
         return [
-            __DIR__ . '/../vendor/pipeline/phpstan-utility-types/extension.neon',
-            __DIR__ . '/../vendor/pipeline/phpstan-no-throw/extension.neon',
+            __DIR__ . '/../vendor/turnout/phpstan-utility-types/extension.neon',
+            __DIR__ . '/../vendor/turnout/phpstan-no-throw/extension.neon',
             __DIR__ . '/../extension.neon',
         ];
     }
