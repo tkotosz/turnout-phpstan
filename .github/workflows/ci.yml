@@ -52,8 +52,8 @@ jobs:
 
       - uses: actions/checkout@v7
         with:
-          repository: ${{ github.repository_owner }}/turnout
-          path: turnout
+          repository: ${{ github.repository_owner }}/pipeline
+          path: pipeline
 
       - uses: shivammathur/setup-php@v2
         with:
