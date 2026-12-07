@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Turnout\PHPStan\Extension\Tests\Data;
 
 use Turnout\BrokenPipe;
-use Turnout\Construct;
 use Turnout\DomainError;
 use Turnout\NoThrow;
 use Turnout\Pipeline;
@@ -32,4 +31,4 @@ $answered = $found
 assertType('Turnout\Pipeline<Turnout\PHPStan\Extension\Tests\Data\Request, Turnout\PHPStan\Extension\Tests\Data\Response, *NEVER*>', $answered);
 
 // all: the parts' values by name
-assertType('Turnout\Pipeline<Turnout\PHPStan\Extension\Tests\Data\Request, array{user: Turnout\PHPStan\Extension\Tests\Data\User, again: Turnout\PHPStan\Extension\Tests\Data\User}, Turnout\BrokenPipe|Turnout\PHPStan\Extension\Tests\Data\UserNotFound>', Construct::all(['user' => $find, 'again' => $find]));
+assertType('Turnout\Pipeline<Turnout\PHPStan\Extension\Tests\Data\Request, array{user: Turnout\PHPStan\Extension\Tests\Data\User, again: Turnout\PHPStan\Extension\Tests\Data\User}, Turnout\BrokenPipe|Turnout\PHPStan\Extension\Tests\Data\UserNotFound>', Pipeline::all(['user' => $find, 'again' => $find]));
