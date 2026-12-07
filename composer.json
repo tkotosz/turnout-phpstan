@@ -7,6 +7,10 @@
     "repositories": [
         {
             "type": "path",
+            "url": "../types"
+        },
+        {
+            "type": "path",
             "url": "../phpstan-utility-types"
         },
         {
@@ -28,6 +32,8 @@
         "phpunit/phpunit": "^13.5",
         "turnout/turnout": "dev-main"
     },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
     "autoload-dev": {
         "psr-4": {
             "Turnout\\PHPStan\\Extension\\Tests\\": "tests/"

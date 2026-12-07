@@ -26,7 +26,7 @@ jobs:
       matrix:
         php: ['8.4', '8.5', '8.6']
     # this package and, beside it, what composer.json's path repositories take from there until
-    # published: the two general extensions and the library
+    # published: the two general extensions, the library and its types package
     defaults:
       run:
         working-directory: phpstan-extension
@@ -44,6 +44,11 @@ jobs:
         with:
           repository: ${{ github.repository_owner }}/phpstan-no-throw
           path: phpstan-no-throw
+
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/types
+          path: types
 
       - uses: actions/checkout@v7
         with:
