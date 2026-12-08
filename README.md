@@ -1,4 +1,4 @@
-# PHPStan support for turnout/pipeline
+# PHPStan support for Turnout
 
 PHPStan works out which errors a pipeline can end with, whether every one is handled, and whether a
 step that says it throws nothing really does not. Install it beside the library:
@@ -26,11 +26,21 @@ The library's types are in its own PHPDoc, written with the two general extensio
 This package adds the library's own attribute, `#[NoThrow]`, to what declares code throws nothing
 (beside `@throws void`). See the library's documentation, "PHPStan".
 
+For the web framework (`turnout/turnout`), it reads a route's pattern:
+
+- `Route::get('/users/{name}/orders/{id:int}')` is a `Route<array{name: non-empty-string, id:
+  int}>`, so the step after it gets `Matched<array{name: non-empty-string, id: int}>`, and one
+  taking other parameters is refused by the pipeline's own typing. The pattern is read by the
+  framework's own parser, so the two never disagree; a pattern that is not a constant keeps the
+  declared `Route<array<string, string|int>>`.
+- A constant pattern that is not one (`Route::get('/files/{name}.json')`) is reported where it is
+  written (`turnout.routePattern`), with the reason the framework would throw.
+
 ## Development
 
 ```sh
-composer install                   # the two extensions and the library, from beside this folder until published
-vendor/bin/phpunit                 # the library's pipelines typed with the three extensions
+composer install                   # the two extensions, the library and the framework, from beside this folder until published
+vendor/bin/phpunit                 # pipelines and routes typed with the three extensions; route misuse reported
 ```
 
 ## License

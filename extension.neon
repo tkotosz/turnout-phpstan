@@ -1,10 +1,21 @@
-# PHPStan support for turnout/pipeline. Picked up by phpstan/extension-installer with the two
-# extensions it builds on; by hand, include all three:
-#   vendor/turnout/phpstan-utility-types/extension.neon   Exclude, TemplateTypes, IntersectionOf
+# PHPStan support for Turnout. Picked up by phpstan/extension-installer with the two extensions it
+# builds on; by hand, include all three:
+#   vendor/turnout/phpstan-utility-types/extension.neon   Exclude, Extract, TemplateTypes, IntersectionOf
 #   vendor/turnout/phpstan-no-throw/extension.neon        @throws void or an attribute; DeclaredThrows
 #   vendor/turnout/phpstan-extension/extension.neon       this file
-# The library's types are in its PHPDoc; what it adds here is its attribute.
+# The library's types are in its PHPDoc; what it adds here is its attribute. For the framework
+# (turnout/turnout): a route's parameters typed from its pattern, and a wrong pattern reported.
 parameters:
     noThrow:
         attributes:
             - Turnout\Pipeline\NoThrow
+
+services:
+    -
+        class: Turnout\PHPStan\Extension\Routing\RouteReturnType
+        tags:
+            - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+    -
+        class: Turnout\PHPStan\Extension\Routing\RoutePatternRule
+        tags:
+            - phpstan.rules.rule

@@ -10,6 +10,7 @@
         <testsuite name="phpstan-extension">
             <directory>tests</directory>
             <exclude>tests/data</exclude>
+            <exclude>tests/routes</exclude>
         </testsuite>
     </testsuites>
     <source>
