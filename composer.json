@@ -33,6 +33,10 @@
         {
             "type": "path",
             "url": "../no-throw"
+        },
+        {
+            "type": "path",
+            "url": "../container"
         }
     ],
     "require": {
