@@ -26,6 +26,18 @@ The library's types are in its own PHPDoc, written with the two general extensio
 This package adds the library's own attribute, `#[NoThrow]`, to what declares code throws nothing
 (beside `@throws void`). See the library's documentation, "PHPStan".
 
+It reads a class named for a step as its object (the library's "Steps named by class"):
+
+- A pipeline call given classes by name (`->pipe(SaveUser::class)`, `Pipeline::choose(GetUser::class)`,
+  `Pipeline::all(['user' => GetUser::class])`) is typed as the same call given their objects; a
+  class that makes a pipeline (its `__invoke()` takes nothing and returns one) as the pipeline its
+  `@return` names. The library's own PHPDoc types it, so the types are the ones objects would give.
+- Each class named is checked as its object would be: a step taking something else than what the
+  pipeline gives is reported (`turnout.className`), and so is a class with no `__invoke()`, or one
+  making no pipeline where a pipeline goes.
+- PHPStan's own errors that only say it cannot read a class name as a step (the call's template
+  types not inferred; for `all()`, a class name where a pipeline goes) are dropped on those calls.
+
 For the web framework (`turnout/turnout`), it reads a route's pattern:
 
 - `Route::get('/users/{name}/orders/{id:int}')` is a `Route<array{name: non-empty-string, id:
@@ -40,7 +52,7 @@ For the web framework (`turnout/turnout`), it reads a route's pattern:
 
 ```sh
 composer install                   # the two extensions, the library and the framework, from beside this folder until published
-vendor/bin/phpunit                 # pipelines and routes typed with the three extensions; route misuse reported
+vendor/bin/phpunit                 # pipelines, classes named and routes typed with the three extensions; misuse reported
 ```
 
 ## License
