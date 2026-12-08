@@ -1,7 +1,7 @@
 # PHPStan support for Turnout. Picked up by phpstan/extension-installer with the two extensions it
 # builds on; by hand, include all three:
-#   vendor/turnout/phpstan-utility-types/extension.neon   Exclude, Extract, TemplateTypes, IntersectionOf
-#   vendor/turnout/phpstan-no-throw/extension.neon        @throws void or an attribute; DeclaredThrows
+#   vendor/tkotosz/phpstan-utility-types/extension.neon   Exclude, Extract, TemplateTypes, IntersectionOf
+#   vendor/tkotosz/phpstan-no-throw/extension.neon        @throws void or an attribute; DeclaredThrows
 #   vendor/turnout/phpstan-extension/extension.neon       this file
 # The library's types are in its PHPDoc; what it adds here is its attribute. For the framework
 # (turnout/turnout): a route's parameters typed from its pattern, and a wrong pattern reported.

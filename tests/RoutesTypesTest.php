@@ -25,8 +25,8 @@ final class RoutesTypesTest extends TypeInferenceTestCase
     public static function getAdditionalConfigFiles(): array
     {
         return [
-            __DIR__ . '/../vendor/turnout/phpstan-utility-types/extension.neon',
-            __DIR__ . '/../vendor/turnout/phpstan-no-throw/extension.neon',
+            __DIR__ . '/../vendor/tkotosz/phpstan-utility-types/extension.neon',
+            __DIR__ . '/../vendor/tkotosz/phpstan-no-throw/extension.neon',
             __DIR__ . '/../extension.neon',
         ];
     }

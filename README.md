@@ -13,15 +13,15 @@ by itself, with the two general extensions it builds on; otherwise include all t
 
 ```yaml
 includes:
-    - vendor/turnout/phpstan-utility-types/extension.neon
-    - vendor/turnout/phpstan-no-throw/extension.neon
+    - vendor/tkotosz/phpstan-utility-types/extension.neon
+    - vendor/tkotosz/phpstan-no-throw/extension.neon
     - vendor/turnout/phpstan-extension/extension.neon
 ```
 
 The library's types are in its own PHPDoc, written with the two general extensions:
 
-- `turnout/phpstan-utility-types`: `Exclude`, `TemplateTypes`, `IntersectionOf`;
-- `turnout/phpstan-no-throw`: code declaring it throws nothing, checked; `DeclaredThrows`.
+- `tkotosz/phpstan-utility-types`: `Exclude`, `TemplateTypes`, `IntersectionOf`;
+- `tkotosz/phpstan-no-throw`: code declaring it throws nothing, checked; `DeclaredThrows`.
 
 This package adds the library's own attribute, `#[NoThrow]`, to what declares code throws nothing
 (beside `@throws void`). See the library's documentation, "PHPStan".
