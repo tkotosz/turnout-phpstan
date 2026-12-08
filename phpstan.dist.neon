@@ -7,3 +7,4 @@ parameters:
         # fixtures: analysed by the tests themselves, some with errors on purpose
         - tests/data
         - tests/routes
+        - tests/class-names

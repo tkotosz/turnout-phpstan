@@ -19,3 +19,17 @@ services:
         class: Turnout\PHPStan\Extension\Routing\RoutePatternRule
         tags:
             - phpstan.rules.rule
+    -
+        class: Turnout\PHPStan\Extension\ClassNames\ClassNameCalls
+    -
+        class: Turnout\PHPStan\Extension\ClassNames\ClassNameTypes
+        tags:
+            - phpstan.broker.expressionTypeResolverExtension
+    -
+        class: Turnout\PHPStan\Extension\ClassNames\ClassNameErrors
+        tags:
+            - phpstan.ignoreErrorExtension
+    -
+        class: Turnout\PHPStan\Extension\ClassNames\ClassNameRule
+        tags:
+            - phpstan.rules.rule
