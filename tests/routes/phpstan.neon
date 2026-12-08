@@ -1,0 +1,11 @@
+# The route errors fixture, analysed as an application would be: with the three extensions.
+includes:
+    - ../../vendor/turnout/phpstan-utility-types/extension.neon
+    - ../../vendor/turnout/phpstan-no-throw/extension.neon
+    - ../../extension.neon
+
+parameters:
+    level: max
+    paths:
+        - errors.php
+    tmpDir: ../../.phpstan-routes

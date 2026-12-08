@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        # fixtures: analysed by the tests themselves, some with errors on purpose
+        - tests/data
+        - tests/routes
