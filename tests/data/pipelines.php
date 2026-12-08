@@ -6,7 +6,7 @@ namespace Turnout\PHPStan\Extension\Tests\Data;
 
 use Turnout\Pipeline\BrokenPipe;
 use Turnout\Pipeline\DomainError;
-use Turnout\Pipeline\NoThrow;
+use Tkotosz\NoThrow\NoThrow;
 use Turnout\Pipeline\Pipeline;
 
 use function PHPStan\Testing\assertType;

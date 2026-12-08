@@ -23,8 +23,8 @@ The library's types are in its own PHPDoc, written with the two general extensio
 - `tkotosz/phpstan-utility-types`: `Exclude`, `TemplateTypes`, `IntersectionOf`;
 - `tkotosz/phpstan-no-throw`: code declaring it throws nothing, checked; `DeclaredThrows`.
 
-This package adds the library's own attribute, `#[NoThrow]`, to what declares code throws nothing
-(beside `@throws void`). See the library's documentation, "PHPStan".
+`#[NoThrow]` (from `tkotosz/no-throw`) declares code throws nothing beside `@throws void`;
+`tkotosz/phpstan-no-throw` knows it by itself. See the library's documentation, "PHPStan".
 
 It reads a class named for a step as its object (the library's "Steps named by class"):
 
