@@ -8,3 +8,4 @@ parameters:
         - tests/data
         - tests/routes
         - tests/class-names
+        - tests/effects

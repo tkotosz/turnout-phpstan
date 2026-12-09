@@ -1,0 +1,11 @@
+# The effects errors fixture, analysed as an application would be: with the three extensions.
+includes:
+    - ../../vendor/tkotosz/phpstan-utility-types/extension.neon
+    - ../../vendor/tkotosz/phpstan-no-throw/extension.neon
+    - ../../extension.neon
+
+parameters:
+    level: max
+    paths:
+        - errors.php
+    tmpDir: ../../.phpstan-effects

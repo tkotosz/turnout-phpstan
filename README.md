@@ -38,6 +38,16 @@ It reads a class named for a step as its object (the library's "Steps named by c
 - PHPStan's own errors that only say it cannot read a class name as a step (the call's template
   types not inferred; for `all()`, a class name where a pipeline goes) are dropped on those calls.
 
+It checks a step's `#[Effects]` mark (the library's "Steps that yield effects") against its type,
+for a step, an action or a handler given to `pipe()`, `tee()` or `pipeError()` (an object, a class
+named, a closure). The library's PHPDoc types a generator yielding effects as what it returns; the
+run drives only a step marked `#[Effects]`, so the two must agree (`turnout.effects`):
+
+- a generator yielding effects without the mark is reported: its generator would be a value, and
+  its code would never run;
+- the mark on a callable declaring no generator yielding effects is reported: the run would fail
+  on it.
+
 For the web framework (`turnout/turnout`), it reads a route's pattern:
 
 - `Route::get('/users/{name}/orders/{id:int}')` is a `Route<array{name: non-empty-string, id:
@@ -52,7 +62,7 @@ For the web framework (`turnout/turnout`), it reads a route's pattern:
 
 ```sh
 composer install                   # the two extensions, the library and the framework, from beside this folder until published
-vendor/bin/phpunit                 # pipelines, classes named and routes typed with the three extensions; misuse reported
+vendor/bin/phpunit                 # pipelines, classes named and routes typed with the three extensions; misuse reported; #[Effects] marks checked
 ```
 
 ## License
