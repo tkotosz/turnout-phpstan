@@ -3,3 +3,4 @@ vendor/
 composer.lock
 .phpstan-routes/
 .phpstan-class-names/
+.phpstan-effects/

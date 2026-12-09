@@ -4,7 +4,8 @@
 #   vendor/tkotosz/phpstan-no-throw/extension.neon        @throws void or #[NoThrow]; DeclaredThrows
 #   vendor/turnout/phpstan-extension/extension.neon       this file
 # The library's types are in its PHPDoc; what it adds here: steps named by class, typed as the
-# class's __invoke(). For the framework (turnout/turnout): a route's parameters typed from its
+# class's __invoke(); a step's #[Effects] mark checked against its type (a generator yielding
+# effects). For the framework (turnout/turnout): a route's parameters typed from its
 # pattern, and a wrong pattern reported.
 
 services:
@@ -14,6 +15,12 @@ services:
             - phpstan.broker.dynamicStaticMethodReturnTypeExtension
     -
         class: Turnout\PHPStan\Extension\Routing\RoutePatternRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Turnout\PHPStan\Extension\Effects\EffectSteps
+    -
+        class: Turnout\PHPStan\Extension\Effects\EffectsRule
         tags:
             - phpstan.rules.rule
     -
