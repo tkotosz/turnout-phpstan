@@ -6,6 +6,10 @@
          cacheDirectory=".phpunit.cache"
          failOnWarning="true"
          failOnRisky="true">
+    <php>
+        <!-- the tests run PHPStan in this process: more than PHP's default on a cold cache -->
+        <ini name="memory_limit" value="1G"/>
+    </php>
     <testsuites>
         <testsuite name="phpstan-extension">
             <directory>tests</directory>

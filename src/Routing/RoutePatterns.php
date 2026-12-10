@@ -16,11 +16,63 @@ use PHPStan\Type\Constant\ConstantStringType;
  */
 final class RoutePatterns
 {
+    /** the framework's classes, by name: this package does not require the framework */
     public const string ROUTE = 'Turnout\Http\Routing\Route';
     public const string PATTERN = 'Turnout\Http\Routing\Pattern';
 
     /** the methods making a route, each by the position of its pattern */
     private const array METHODS = ['get' => 0, 'post' => 0, 'put' => 0, 'patch' => 0, 'delete' => 0, 'of' => 1];
+
+    /** The framework's Route class, by name: a string, as it may not be installed. */
+    public static function route(): string
+    {
+        return self::ROUTE;
+    }
+
+    /** Whether the framework is installed: without it, routes are left as they are. */
+    public static function framework(): bool
+    {
+        return self::installed(self::PATTERN);
+    }
+
+    /**
+     * The parameters a pattern names, read by the framework's own parser (`Pattern::of()`), so
+     * the two never disagree.
+     *
+     * @return array<string, 'string'|'int'>
+     * @throws \InvalidArgumentException when it is not a pattern, saying why (the framework's reason)
+     */
+    public static function parameters(string $pattern): array
+    {
+        return self::parse(self::PATTERN, $pattern);
+    }
+
+    /** @param string $class a class by name, which may not be installed: a parameter, so PHPStan reads this the same either way */
+    private static function installed(string $class): bool
+    {
+        return class_exists($class);
+    }
+
+    /**
+     * @param string $parser the framework's Pattern class, by name: PHPStan reads this package the
+     *                       same with the framework installed or not
+     * @return array<string, 'string'|'int'>
+     * @throws \InvalidArgumentException when it is not a pattern
+     */
+    private static function parse(string $parser, string $pattern): array
+    {
+        if (!class_exists($parser) || !method_exists($parser, 'of')) {
+            throw new \LogicException('The framework is not installed: check framework() first');
+        }
+        $parsed = $parser::of($pattern);
+        if (!is_object($parsed) || !method_exists($parsed, 'parameters')) {
+            throw new \LogicException("The framework's Pattern::of() gave no pattern");
+        }
+        /** @var array<string, 'string'|'int'> $parameters the framework's Pattern::parameters() */
+        $parameters = $parsed->parameters();
+
+        return $parameters;
+    }
 
     public static function makesARoute(string $method): bool
     {

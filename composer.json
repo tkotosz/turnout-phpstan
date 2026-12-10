@@ -9,16 +9,16 @@
         "railway-oriented programming"
     ],
     "license": "MIT",
-    "repositories": [
-        {
+    "repositories": {
+        "turnout-pipeline": {
             "type": "path",
             "url": "../pipeline"
         },
-        {
+        "turnout": {
             "type": "path",
             "url": "../turnout"
         }
-    ],
+    },
     "require": {
         "php": ">=8.4",
         "phpstan/phpstan": "^2.4",

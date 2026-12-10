@@ -29,7 +29,10 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
 {
     public function getClass(): string
     {
-        return RoutePatterns::ROUTE;
+        /** @var class-string $route the framework's Route, which may not be installed (then the extension is never asked) */
+        $route = RoutePatterns::route();
+
+        return $route;
     }
 
     public function isStaticMethodSupported(MethodReflection $methodReflection): bool
@@ -40,7 +43,7 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
     public function getTypeFromStaticMethodCall(MethodReflection $methodReflection, StaticCall $methodCall, Scope $scope): ?Type
     {
         $patterns = RoutePatterns::of($methodCall, $scope);
-        if ($patterns === null || !class_exists(RoutePatterns::PATTERN)) {
+        if ($patterns === null || !RoutePatterns::framework()) {
             return null;
         }
         $routes = [];
@@ -59,8 +62,7 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
     private static function parameters(ConstantStringType $pattern): ?Type
     {
         try {
-            /** @var array<string, 'string'|'int'> $named */
-            $named = call_user_func([RoutePatterns::PATTERN, 'of'], $pattern->getValue())->parameters();
+            $named = RoutePatterns::parameters($pattern->getValue());
         } catch (\InvalidArgumentException) {
             return null;
         }

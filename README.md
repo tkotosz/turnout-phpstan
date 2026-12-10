@@ -61,9 +61,13 @@ For the web framework (`tkotosz/turnout`), it reads a route's pattern:
 ## Development
 
 ```sh
-composer install                   # the two extensions, the library and the framework, from beside this folder until published
-vendor/bin/phpunit                 # pipelines, classes named and routes typed with the three extensions; misuse reported; #[Effects] marks checked
+composer install       # the library and the framework, from the folders beside this one until published
+vendor/bin/phpunit     # pipelines, classes named and routes typed with the three extensions; misuse reported; #[Effects] marks checked
+vendor/bin/phpstan analyse
 ```
+
+The route tests (the PHPUnit group `framework`) need the framework installed. CI leaves them out
+until the framework's repository is public: `vendor/bin/phpunit --exclude-group framework`.
 
 ## License
 

@@ -6,8 +6,14 @@ namespace Turnout\PHPStan\Extension\Tests;
 
 use PHPStan\Testing\TypeInferenceTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
-/** A route's parameters typed from its pattern, as an application gets them. */
+/**
+ * A route's parameters typed from its pattern, as an application gets them.
+ *
+ * Needs the framework (tkotosz/turnout) installed: CI leaves the group out until it is public.
+ */
+#[Group('framework')]
 final class RoutesTypesTest extends TypeInferenceTestCase
 {
     /** @return iterable<mixed> */
