@@ -12,10 +12,6 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../phpstan-utility-types"
-        },
-        {
-            "type": "path",
             "url": "../phpstan-no-throw"
         },
         {
@@ -31,7 +27,7 @@
         "php": ">=8.4",
         "phpstan/phpstan": "^2.4",
         "tkotosz/phpstan-no-throw": "dev-main",
-        "tkotosz/phpstan-utility-types": "dev-main"
+        "tkotosz/phpstan-utility-types": "^1.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^13.5",
