@@ -1,5 +1,9 @@
 # PHPStan support for Turnout
 
+[![License](https://poser.pugx.org/tkotosz/turnout-phpstan/license)](https://packagist.org/packages/tkotosz/turnout-phpstan)
+[![Latest Stable Version](https://poser.pugx.org/tkotosz/turnout-phpstan/version)](https://packagist.org/packages/tkotosz/turnout-phpstan)
+[![CI](https://github.com/tkotosz/turnout-phpstan/actions/workflows/ci.yml/badge.svg)](https://github.com/tkotosz/turnout-phpstan/actions/workflows/ci.yml)
+
 PHPStan works out which errors a pipeline can end with, whether every one is handled, and whether a
 step that says it throws nothing really does not. Install it beside the library:
 
