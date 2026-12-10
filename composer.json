@@ -12,10 +12,6 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../phpstan-no-throw"
-        },
-        {
-            "type": "path",
             "url": "../pipeline"
         },
         {
@@ -26,7 +22,7 @@
     "require": {
         "php": ">=8.4",
         "phpstan/phpstan": "^2.4",
-        "tkotosz/phpstan-no-throw": "dev-main",
+        "tkotosz/phpstan-no-throw": "^1.0",
         "tkotosz/phpstan-utility-types": "^1.0"
     },
     "require-dev": {
