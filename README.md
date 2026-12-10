@@ -4,8 +4,8 @@ PHPStan works out which errors a pipeline can end with, whether every one is han
 step that says it throws nothing really does not. Install it beside the library:
 
 ```sh
-composer require turnout/pipeline
-composer require --dev turnout/phpstan-extension
+composer require tkotosz/turnout-pipeline
+composer require --dev tkotosz/turnout-phpstan
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) it is picked up
@@ -15,7 +15,7 @@ by itself, with the two general extensions it builds on; otherwise include all t
 includes:
     - vendor/tkotosz/phpstan-utility-types/extension.neon
     - vendor/tkotosz/phpstan-no-throw/extension.neon
-    - vendor/turnout/phpstan-extension/extension.neon
+    - vendor/tkotosz/turnout-phpstan/extension.neon
 ```
 
 The library's types are in its own PHPDoc, written with the two general extensions:
@@ -48,7 +48,7 @@ run drives only a step marked `#[Effects]`, so the two must agree (`turnout.effe
 - the mark on a callable declaring no generator yielding effects is reported: the run would fail
   on it.
 
-For the web framework (`turnout/turnout`), it reads a route's pattern:
+For the web framework (`tkotosz/turnout`), it reads a route's pattern:
 
 - `Route::get('/users/{name}/orders/{id:int}')` is a `Route<array{name: non-empty-string, id:
   int}>`, so the step after it gets `Matched<array{name: non-empty-string, id: int}>`, and one

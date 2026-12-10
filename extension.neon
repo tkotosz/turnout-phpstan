@@ -2,10 +2,10 @@
 # builds on; by hand, include all three:
 #   vendor/tkotosz/phpstan-utility-types/extension.neon   Exclude, Extract, TemplateTypes, IntersectionOf
 #   vendor/tkotosz/phpstan-no-throw/extension.neon        @throws void or #[NoThrow]; DeclaredThrows
-#   vendor/turnout/phpstan-extension/extension.neon       this file
+#   vendor/tkotosz/turnout-phpstan/extension.neon       this file
 # The library's types are in its PHPDoc; what it adds here: steps named by class, typed as the
 # class's __invoke(); a step's #[Effects] mark checked against its type (a generator yielding
-# effects). For the framework (turnout/turnout): a route's parameters typed from its
+# effects). For the framework (tkotosz/turnout): a route's parameters typed from its
 # pattern, and a wrong pattern reported.
 
 services:
