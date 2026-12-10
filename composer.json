@@ -25,10 +25,6 @@
         {
             "type": "path",
             "url": "../turnout"
-        },
-        {
-            "type": "path",
-            "url": "../no-throw"
         }
     ],
     "require": {
