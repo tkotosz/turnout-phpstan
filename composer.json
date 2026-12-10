@@ -12,10 +12,6 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../types"
-        },
-        {
-            "type": "path",
             "url": "../phpstan-utility-types"
         },
         {
