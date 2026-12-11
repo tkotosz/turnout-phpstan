@@ -67,6 +67,12 @@ For the web framework (`tkotosz/turnout`), it reads a route's pattern:
 - A constant pattern that is not one (`Route::get('/files/{name}.json')`) is reported where it is
   written (`turnout.routePattern`), with the reason the framework would throw.
 
+And it reads a class named where the framework's `Pipelines` resolves or runs a pipeline, as
+where a pipeline names it: `$pipelines->run(SignUp::class, $newUser)` is typed as the pipeline
+`SignUp` makes run on it (its value or its errors), `$pipelines->resolve(SignUp::class)` as that
+pipeline; an input the pipeline doesn't take, and a class making no pipeline, are reported
+(`turnout.className`).
+
 ## Development
 
 ```sh

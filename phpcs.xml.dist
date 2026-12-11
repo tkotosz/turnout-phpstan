@@ -13,6 +13,7 @@
     <exclude-pattern>tests/routes/*</exclude-pattern>
     <exclude-pattern>tests/class-names/*</exclude-pattern>
     <exclude-pattern>tests/effects/*</exclude-pattern>
+    <exclude-pattern>tests/runs/*</exclude-pattern>
 
     <arg name="colors"/>
     <arg value="sp"/>
