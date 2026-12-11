@@ -197,7 +197,15 @@ final readonly class ClassNameRule implements Rule
         $expected = TypeCombinator::remove($expected, new ClassStringType());
         $named = self::short($class) . ' (named by class)';
         if (!$given->hasMethod('__invoke')->yes()) {
-            $message = sprintf('%s(): %s has no __invoke(): it is no step, and makes no pipeline.', $method, $named);
+            $message = sprintf(
+                '%s(): %s has no __invoke(): %s.',
+                $method,
+                $named,
+                // answering() takes what makes the answers, and a pipeline
+                $method === 'answering'
+                    ? 'it makes no answers, and no pipeline'
+                    : 'it is no step, and makes no pipeline',
+            );
         } elseif ($construct && !(new ObjectType(ClassNameCalls::PIPELINE))->isSuperTypeOf($given)->yes()) {
             $message = sprintf(
                 '%s(): %s makes no pipeline: its __invoke() must take nothing and return one.',

@@ -21,6 +21,10 @@ final class Double { public function __invoke(int $n): int { return $n * 2; } }
 final class Answer { public function __invoke(Request $r): Response { return new Response(); } }
 #[NoThrow]
 final class AnswerUnreadable { public function __invoke(Unreadable $e): Response { return new Response(); } }
+#[NoThrow]
+final class RequestAnswers { /** @return list<\Turnout\Pipeline\Answer<*>> */ public function __invoke(Request $r): array { return []; } }
+#[NoThrow]
+final class NumberAnswers { /** @return list<\Turnout\Pipeline\Answer<*>> */ public function __invoke(int $n): array { return []; } }
 
 /** Makes a pipeline. */
 final class Health
@@ -65,6 +69,15 @@ Pipeline::validateAll([
     'count' => 3,
 ]);
 
+// answering: what makes the answers, and the pipeline, as their objects would be
+// error: turnout.className: answering(): Settings (named by class) has no __invoke(): it makes no answers, and no pipeline.
+Pipeline::answering(Settings::class, Health::class);
+// answers taking another input than the pipeline: the pipeline does not fit them
+// error: turnout.className: answering(): Health (named by class) does not fit
+Pipeline::answering(NumberAnswers::class, Health::class);
+// error: turnout.className: answering(): Answer (named by class) makes no pipeline: its __invoke() must take nothing and return one.
+Pipeline::answering(RequestAnswers::class, Answer::class);
+
 // a closure beside class names is checked by PHPStan as written
 // error: argument.type: Parameter #1 $step of method
 Pipeline::for(Request::class)->pipe(Parse::class)->pipe(static fn (string $s): int => 1);
@@ -80,3 +93,4 @@ Pipeline::for(Request::class)
     ->pipeError(AnswerUnreadable::class);
 Pipeline::choose(Health::class)->pipe(static fn (Response $r): int => 1);
 Pipeline::all(['health' => Health::class, 'again' => Pipeline::for(Request::class)->pipe(Answer::class)]);
+Pipeline::answering(RequestAnswers::class, Health::class);

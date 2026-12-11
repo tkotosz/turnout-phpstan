@@ -49,7 +49,7 @@ final readonly class ClassNameCalls
     private const array STEPS = ['pipe', 'tee', 'pipeError'];
 
     /** Pipeline's constructs, taking pipelines (or parts by name). */
-    private const array CONSTRUCTS = ['choose', 'each', 'validateEach', 'all', 'validateAll'];
+    private const array CONSTRUCTS = ['choose', 'each', 'validateEach', 'all', 'validateAll', 'answering'];
 
     public function __construct(private ReflectionProvider $reflection)
     {
