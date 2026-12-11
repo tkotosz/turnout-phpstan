@@ -32,3 +32,11 @@ assertType('Turnout\Pipeline\Pipeline<Turnout\PHPStan\Extension\Tests\Data\Reque
 
 // all: the parts' values by name
 assertType('Turnout\Pipeline\Pipeline<Turnout\PHPStan\Extension\Tests\Data\Request, array{user: Turnout\PHPStan\Extension\Tests\Data\User, again: Turnout\PHPStan\Extension\Tests\Data\User}, Turnout\PHPStan\Extension\Tests\Data\UserNotFound|Turnout\Pipeline\BrokenPipe>', Pipeline::all(['user' => $find, 'again' => $find]));
+
+// the parts' types as they are: a non-empty string stays one (PHPStan would widen it, as a type
+// argument of the Pipeline the call gives)
+final class NameOf { /** @return non-empty-string */ public function __invoke(User $u): string { return 'ada'; } }
+$name = Pipeline::for(User::class)->pipe(new NameOf());
+assertType('Turnout\Pipeline\Pipeline<Turnout\PHPStan\Extension\Tests\Data\User, non-empty-string, Turnout\Pipeline\BrokenPipe>', $name);
+assertType('Turnout\Pipeline\Pipeline<Turnout\PHPStan\Extension\Tests\Data\User, array{name: non-empty-string, again: non-empty-string}, Turnout\Pipeline\BrokenPipe>', Pipeline::all(['name' => $name, 'again' => $name]));
+assertType('Turnout\Pipeline\Pipeline<Turnout\PHPStan\Extension\Tests\Data\User, array{name: non-empty-string}, Turnout\Pipeline\BrokenPipe>', Pipeline::validateAll(['name' => $name]));

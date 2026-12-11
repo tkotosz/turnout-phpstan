@@ -42,6 +42,11 @@ It reads a class named for a step as its object (the library's "Steps named by c
 - PHPStan's own errors that only say it cannot read a class name as a step (the call's template
   types not inferred; for `all()`, a class name where a pipeline goes) are dropped on those calls.
 
+It types `Pipeline::all()` and `Pipeline::validateAll()` with their parts' types as they are:
+PHPStan, inferring the parts from the call, widens the types inside a generic class's type
+argument (a part giving a `non-empty-string` would give a `string`). The types are the library's
+own PHPDoc, given the parts as written.
+
 It checks a step's `#[Effects]` mark (the library's "Steps that yield effects") against its type,
 for a step, an action or a handler given to `pipe()`, `tee()` or `pipeError()` (an object, a class
 named, a closure). The library's PHPDoc types a generator yielding effects as what it returns; the
