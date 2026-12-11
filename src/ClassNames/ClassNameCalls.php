@@ -24,6 +24,10 @@ use PHPStan\Type\Type;
  * argument rewritten keeps the class it names (`CLASS_NAMED`); a class that does not exist is
  * `mixed` (PHPStan reports it). A call given no class name is not rewritten (so a call as
  * rewritten is never rewritten again).
+ *
+ * For the framework (tkotosz/turnout, named as a string: the extension installs without it): the
+ * pipeline `Pipelines::resolve()` and `run()` take as their first argument may be named by class
+ * too, as where a pipeline names it: `$pipelines->run(SignUp::class, $newUser)`.
  */
 final readonly class ClassNameCalls
 {
@@ -34,6 +38,12 @@ final readonly class ClassNameCalls
     public const string NO_CLASS = 'turnoutNoClass';
 
     public const string PIPELINE = 'Turnout\Pipeline\Pipeline';
+
+    /** The framework's service resolving and running pipelines. */
+    public const string PIPELINES = 'Turnout\Pipelines';
+
+    /** Its methods taking a pipeline first. */
+    private const array RUNS = ['resolve', 'run'];
 
     /** Pipeline's methods taking a step, an action or a handler. */
     private const array STEPS = ['pipe', 'tee', 'pipeError'];
@@ -56,6 +66,22 @@ final readonly class ClassNameCalls
             return null;
         }
         $method = $expr->name->toString();
+        if ($expr instanceof Expr\MethodCall && $this->isRun($expr, $scope)) {
+            $args = array_values($expr->getArgs());
+            if ($args === []) {
+                return null;
+            }
+            $first = $this->arg($args[0], $scope);
+
+            return $first === $args[0]
+                ? null
+                : new Expr\MethodCall(
+                    new TypeExpr($scope->getType($expr->var)),
+                    $expr->name,
+                    [$first, ...array_slice($args, 1)],
+                    $expr->getAttributes(),
+                );
+        }
         if ($expr instanceof Expr\MethodCall) {
             $on = $scope->getType($expr->var);
             if (!in_array($method, self::STEPS, true) || !(new ObjectType(self::PIPELINE))->isSuperTypeOf($on)->yes()) {
@@ -77,6 +103,14 @@ final readonly class ClassNameCalls
         $args = $this->args($expr->getArgs(), $scope);
 
         return $args === null ? null : new Expr\StaticCall($expr->class, $expr->name, $args, $expr->getAttributes());
+    }
+
+    /** Whether the call is the framework's `Pipelines::resolve()` or `run()`. */
+    public function isRun(Expr\MethodCall $call, Scope $scope): bool
+    {
+        return $call->name instanceof Identifier
+            && in_array($call->name->toString(), self::RUNS, true)
+            && (new ObjectType(self::PIPELINES))->isSuperTypeOf($scope->getType($call->var))->yes();
     }
 
     /**

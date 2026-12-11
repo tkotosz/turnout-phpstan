@@ -9,3 +9,4 @@ parameters:
         - tests/routes
         - tests/class-names
         - tests/effects
+        - tests/runs

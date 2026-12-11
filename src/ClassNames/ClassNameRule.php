@@ -13,6 +13,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\ClassStringType;
+use PHPStan\Type\ErrorType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeCombinator;
@@ -50,6 +51,14 @@ final readonly class ClassNameRule implements Rule
         $acceptor = ParametersAcceptorSelector::selectFromArgs($scope, $call->getArgs(), $variants);
         $parameters = $acceptor->getParameters();
         $original = array_values($node->getArgs());
+        $run = $call instanceof Expr\MethodCall && $this->calls->isRun($call, $scope);
+        if ($run && $method === 'run') {
+            // the input first: given the wrong one, PHPStan infers the pipeline's type from it too
+            $input = $this->input($call, $scope);
+            if ($input !== []) {
+                return $input;
+            }
+        }
         $errors = [];
         foreach ($call->getArgs() as $position => $arg) {
             if ($arg->value === ($original[$position]->value ?? null)) {
@@ -69,10 +78,45 @@ final readonly class ClassNameRule implements Rule
             ) {
                 continue;
             }
-            $errors[] = $this->error($method, $class, $given, $parameter->getType(), $call instanceof Expr\StaticCall);
+            $construct = $call instanceof Expr\StaticCall || $run; // where a pipeline goes
+            $errors[] = $this->error($method, $class, $given, $parameter->getType(), $construct);
         }
-
         return $errors;
+    }
+
+    /**
+     * `Pipelines::run()`'s input, checked against what the pipeline named by class takes (its
+     * `TIn`; PHPStan can't: it reads the class name, not the pipeline the class makes).
+     *
+     * @return list<IdentifierRuleError>
+     */
+    private function input(Expr\MethodCall $call, Scope $scope): array
+    {
+        $args = array_values($call->getArgs());
+        $named = $args[0]->value ?? null;
+        $class = $named?->getAttribute(ClassNameCalls::CLASS_NAMED);
+        $input = $args[1] ?? null;
+        if ($named === null || !is_string($class) || $input === null) {
+            return [];
+        }
+        $expected = $scope->getType($named)->getTemplateType(ClassNameCalls::PIPELINE, 'TIn');
+        $given = $scope->getType($input->value);
+        if ($expected instanceof ErrorType) {
+            return []; // no pipeline: reported as such
+        }
+        if ($expected->accepts($given, $scope->isDeclareStrictTypes())->yes()) {
+            return [];
+        }
+        $level = VerbosityLevel::getRecommendedLevelByType($expected, $given);
+
+        return [
+            RuleErrorBuilder::message(sprintf(
+                'run(): %s (named by class) takes %s, %s given.',
+                self::short($class),
+                $expected->describe($level),
+                $given->describe($level),
+            ))->identifier('turnout.className')->build(),
+        ];
     }
 
     /** @return list<IdentifierRuleError> each part that is no pipeline */
