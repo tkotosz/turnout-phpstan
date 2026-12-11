@@ -48,7 +48,11 @@ final readonly class ClassNameCalls
     /** The call it stands for; null for a call that is not a pipeline's, or names no class. */
     public function of(Expr $expr, Scope $scope): Expr\MethodCall|Expr\StaticCall|null
     {
-        if (!$expr instanceof Expr\MethodCall && !$expr instanceof Expr\StaticCall || !$expr->name instanceof Identifier || $expr->isFirstClassCallable()) {
+        if (
+            !$expr instanceof Expr\MethodCall && !$expr instanceof Expr\StaticCall
+            || !$expr->name instanceof Identifier
+            || $expr->isFirstClassCallable()
+        ) {
             return null;
         }
         $method = $expr->name->toString();
@@ -59,9 +63,15 @@ final readonly class ClassNameCalls
             }
             $args = $this->args($expr->getArgs(), $scope);
 
-            return $args === null ? null : new Expr\MethodCall(new TypeExpr($on), $expr->name, $args, $expr->getAttributes());
+            return $args === null
+                ? null
+                : new Expr\MethodCall(new TypeExpr($on), $expr->name, $args, $expr->getAttributes());
         }
-        if (!in_array($method, self::CONSTRUCTS, true) || !$expr->class instanceof Name || $scope->resolveName($expr->class) !== self::PIPELINE) {
+        if (
+            !in_array($method, self::CONSTRUCTS, true)
+            || !$expr->class instanceof Name
+            || $scope->resolveName($expr->class) !== self::PIPELINE
+        ) {
             return null;
         }
         $args = $this->args($expr->getArgs(), $scope);
@@ -85,7 +95,9 @@ final readonly class ClassNameCalls
     {
         $value = $this->value($arg->value, $scope);
 
-        return $value === $arg->value ? $arg : new Arg($value, $arg->byRef, $arg->unpack, $arg->getAttributes(), $arg->name);
+        return $value === $arg->value
+            ? $arg
+            : new Arg($value, $arg->byRef, $arg->unpack, $arg->getAttributes(), $arg->name);
     }
 
     private function value(Expr $value, Scope $scope): Expr
@@ -94,13 +106,20 @@ final readonly class ClassNameCalls
             $items = [];
             foreach ($value->items as $item) {
                 $itemValue = $this->value($item->value, $scope);
-                $items[] = $itemValue === $item->value ? $item : new ArrayItem($itemValue, $item->key, $item->byRef, $item->getAttributes(), $item->unpack);
+                $items[] = $itemValue === $item->value
+                    ? $item
+                    : new ArrayItem($itemValue, $item->key, $item->byRef, $item->getAttributes(), $item->unpack);
             }
 
             return $items === $value->items ? $value : new Expr\Array_($items, $value->getAttributes());
         }
-        if ($value instanceof Expr\ClassConstFetch && $value->name instanceof Identifier && $value->name->toLowerString() === 'class'
-            && $value->class instanceof Name && !$this->reflection->hasClass($scope->resolveName($value->class))) {
+        if (
+            $value instanceof Expr\ClassConstFetch
+            && $value->name instanceof Identifier
+            && $value->name->toLowerString() === 'class'
+            && $value->class instanceof Name
+            && !$this->reflection->hasClass($scope->resolveName($value->class))
+        ) {
             // a class that does not exist: PHPStan reports it; nothing else is said of the call
             $missing = new TypeExpr(new MixedType());
             $missing->setAttribute(self::NO_CLASS, true);
@@ -126,7 +145,10 @@ final readonly class ClassNameCalls
             return null;
         }
         foreach ($class->getMethod('__invoke', $scope)->getVariants() as $variant) {
-            if ($variant->getParameters() === [] && (new ObjectType(self::PIPELINE))->isSuperTypeOf($variant->getReturnType())->yes()) {
+            if (
+                $variant->getParameters() === []
+                && (new ObjectType(self::PIPELINE))->isSuperTypeOf($variant->getReturnType())->yes()
+            ) {
                 return $variant->getReturnType();
             }
         }

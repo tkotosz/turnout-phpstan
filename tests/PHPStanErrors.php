@@ -70,7 +70,11 @@ final class PHPStanErrors
      */
     public static function assertSame(array $expected, array $reported): void
     {
-        Assert::assertSame(array_keys($expected), array_keys($reported), 'errors on these lines: ' . json_encode($reported, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        Assert::assertSame(
+            array_keys($expected),
+            array_keys($reported),
+            'errors on these lines: ' . json_encode($reported, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+        );
         foreach ($expected as $where => $start) {
             Assert::assertStringStartsWith($start, $reported[$where]);
         }

@@ -62,7 +62,11 @@ final readonly class ClassNameRule implements Rule
             $parameter = self::parameter($parameters, $arg, $position, $acceptor->isVariadic());
             $class = $arg->value->getAttribute(ClassNameCalls::CLASS_NAMED);
             $given = $scope->getType($arg->value);
-            if (!is_string($class) || $parameter === null || $parameter->getType()->accepts($given, $scope->isDeclareStrictTypes())->yes()) {
+            if (
+                !is_string($class)
+                || $parameter === null
+                || $parameter->getType()->accepts($given, $scope->isDeclareStrictTypes())->yes()
+            ) {
                 continue;
             }
             $errors[] = $this->error($method, $class, $given, $parameter->getType(), $call instanceof Expr\StaticCall);
@@ -79,14 +83,34 @@ final readonly class ClassNameRule implements Rule
         foreach ($parts->items as $item) {
             $given = $scope->getType($item->value);
             $class = $item->value->getAttribute(ClassNameCalls::CLASS_NAMED);
-            if ($pipeline->isSuperTypeOf($given)->yes() || $item->value->getAttribute(ClassNameCalls::NO_CLASS) === true) {
+            if (
+                $pipeline->isSuperTypeOf($given)->yes()
+                || $item->value->getAttribute(ClassNameCalls::NO_CLASS) === true
+            ) {
                 continue; // a pipeline; or a class that does not exist, which PHPStan reports
             }
-            $part = $item->key === null ? 'a part' : 'the part ' . $scope->getType($item->key)->describe(VerbosityLevel::value());
-            $errors[] = RuleErrorBuilder::message(is_string($class)
-                ? sprintf('%s(): %s, %s named by class, makes no pipeline: its __invoke() must take nothing and return one.', $method, $part, self::short($class))
-                : sprintf('%s(): %s is no pipeline: %s given.', $method, $part, $given->describe(VerbosityLevel::typeOnly())))
-                ->identifier('turnout.className')->line($item->getStartLine())->build();
+            $part = $item->key === null
+                ? 'a part'
+                : 'the part ' . $scope->getType($item->key)->describe(VerbosityLevel::value());
+            $errors[] = RuleErrorBuilder::message(
+                is_string($class)
+                    ? sprintf(
+                        '%s(): %s, %s named by class, makes no pipeline: '
+                        . 'its __invoke() must take nothing and return one.',
+                        $method,
+                        $part,
+                        self::short($class),
+                    )
+                    : sprintf(
+                        '%s(): %s is no pipeline: %s given.',
+                        $method,
+                        $part,
+                        $given->describe(VerbosityLevel::typeOnly()),
+                    ),
+            )
+                ->identifier('turnout.className')
+                ->line($item->getStartLine())
+                ->build();
         }
 
         return $errors;
@@ -98,8 +122,12 @@ final readonly class ClassNameRule implements Rule
      *
      * @param list<ParameterReflection> $parameters
      */
-    private static function parameter(array $parameters, Node\Arg $arg, int $position, bool $variadic): ?ParameterReflection
-    {
+    private static function parameter(
+        array $parameters,
+        Node\Arg $arg,
+        int $position,
+        bool $variadic,
+    ): ?ParameterReflection {
         if ($arg->name !== null) {
             foreach ($parameters as $parameter) {
                 if ($parameter->getName() === $arg->name->toString()) {
@@ -110,21 +138,37 @@ final readonly class ClassNameRule implements Rule
             return null;
         }
 
-        return $parameters[$position] ?? ($variadic && $parameters !== [] ? $parameters[array_key_last($parameters)] : null);
+        return $parameters[$position]
+            ?? ($variadic && $parameters !== [] ? $parameters[array_key_last($parameters)] : null);
     }
 
-    private function error(string $method, string $class, Type $given, Type $expected, bool $construct): IdentifierRuleError
-    {
+    private function error(
+        string $method,
+        string $class,
+        Type $given,
+        Type $expected,
+        bool $construct,
+    ): IdentifierRuleError {
         // the class name the library's PHPDoc also takes is not what is checked here: its object is
         $expected = TypeCombinator::remove($expected, new ClassStringType());
         $named = self::short($class) . ' (named by class)';
         if (!$given->hasMethod('__invoke')->yes()) {
             $message = sprintf('%s(): %s has no __invoke(): it is no step, and makes no pipeline.', $method, $named);
         } elseif ($construct && !(new ObjectType(ClassNameCalls::PIPELINE))->isSuperTypeOf($given)->yes()) {
-            $message = sprintf('%s(): %s makes no pipeline: its __invoke() must take nothing and return one.', $method, $named);
+            $message = sprintf(
+                '%s(): %s makes no pipeline: its __invoke() must take nothing and return one.',
+                $method,
+                $named,
+            );
         } else {
             $level = VerbosityLevel::getRecommendedLevelByType($expected, $given);
-            $message = sprintf('%s(): %s does not fit: it expects %s, %s given.', $method, $named, $expected->describe($level), $given->describe($level));
+            $message = sprintf(
+                '%s(): %s does not fit: it expects %s, %s given.',
+                $method,
+                $named,
+                $expected->describe($level),
+                $given->describe($level),
+            );
         }
 
         return RuleErrorBuilder::message($message)->identifier('turnout.className')->build();

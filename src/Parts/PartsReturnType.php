@@ -40,8 +40,11 @@ final readonly class PartsReturnType implements DynamicStaticMethodReturnTypeExt
         return in_array($methodReflection->getName(), self::METHODS, true);
     }
 
-    public function getTypeFromStaticMethodCall(MethodReflection $methodReflection, StaticCall $methodCall, Scope $scope): ?Type
-    {
+    public function getTypeFromStaticMethodCall(
+        MethodReflection $methodReflection,
+        StaticCall $methodCall,
+        Scope $scope,
+    ): ?Type {
         $argument = $methodCall->getArgs()[0] ?? null;
         $variant = $methodReflection->getVariants()[0] ?? null;
         $template = $variant?->getTemplateTypeMap()->getType('TParts');
@@ -53,9 +56,13 @@ final readonly class PartsReturnType implements DynamicStaticMethodReturnTypeExt
             return null;
         }
         // the PHPDoc's TParts replaced by the parts' type, then the types it is given to worked out
-        $returned = TypeTraverser::map($variant->getReturnType(), static fn (Type $type, callable $traverse): Type => $type instanceof TemplateType && $type->getName() === $template->getName()
-            ? $parts
-            : $traverse($type));
+        $returned = TypeTraverser::map(
+            $variant->getReturnType(),
+            static fn (Type $type, callable $traverse): Type => $type instanceof TemplateType
+                && $type->getName() === $template->getName()
+                ? $parts
+                : $traverse($type),
+        );
 
         return TypeUtils::resolveLateResolvableTypes($returned);
     }

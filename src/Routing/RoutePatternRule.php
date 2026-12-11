@@ -27,7 +27,11 @@ final class RoutePatternRule implements Rule
 
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node->class instanceof Name || $scope->resolveName($node->class) !== RoutePatterns::ROUTE || !RoutePatterns::framework()) {
+        if (
+            !$node->class instanceof Name
+            || $scope->resolveName($node->class) !== RoutePatterns::ROUTE
+            || !RoutePatterns::framework()
+        ) {
             return [];
         }
         $errors = [];
@@ -35,7 +39,10 @@ final class RoutePatternRule implements Rule
             try {
                 RoutePatterns::parameters($pattern->getValue());
             } catch (\InvalidArgumentException $wrong) {
-                $errors[] = RuleErrorBuilder::message("Route pattern {$pattern->describe(\PHPStan\Type\VerbosityLevel::precise())} is not one: {$wrong->getMessage()}.")
+                $errors[] = RuleErrorBuilder::message(
+                    "Route pattern {$pattern->describe(\PHPStan\Type\VerbosityLevel::precise())} "
+                    . "is not one: {$wrong->getMessage()}.",
+                )
                     ->identifier('turnout.routePattern')
                     ->build();
             }

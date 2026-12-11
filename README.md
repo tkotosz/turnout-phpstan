@@ -73,6 +73,7 @@ For the web framework (`tkotosz/turnout`), it reads a route's pattern:
 composer install       # the library and the framework, from the folders beside this one until published
 vendor/bin/phpunit     # pipelines, classes named and routes typed with the three extensions; misuse reported; #[Effects] marks checked
 vendor/bin/phpstan analyse
+vendor/bin/phpcs       # code style (PSR-12); vendor/bin/phpcbf fixes it
 ```
 
 The route tests (the PHPUnit group `framework`) need the framework installed. CI leaves them out

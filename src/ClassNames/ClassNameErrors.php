@@ -37,6 +37,10 @@ final readonly class ClassNameErrors implements IgnoreErrorExtension
         }
 
         return $identifier === 'argument.templateType'
-            || ($call instanceof Node\Expr\StaticCall && $call->name instanceof Node\Identifier && in_array($call->name->toString(), self::PARTS, true));
+            || (
+                $call instanceof Node\Expr\StaticCall
+                && $call->name instanceof Node\Identifier
+                && in_array($call->name->toString(), self::PARTS, true)
+            );
     }
 }

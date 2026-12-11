@@ -28,7 +28,10 @@ final class ClassNamesTest extends TypeInferenceTestCase
 
     public function testEveryMistakeIsReportedOnItsLine(): void
     {
-        PHPStanErrors::assertSame(PHPStanErrors::expected(__DIR__ . '/class-names/errors.php'), PHPStanErrors::reported(__DIR__ . '/class-names/phpstan.neon'));
+        PHPStanErrors::assertSame(
+            PHPStanErrors::expected(__DIR__ . '/class-names/errors.php'),
+            PHPStanErrors::reported(__DIR__ . '/class-names/phpstan.neon'),
+        );
     }
 
     public static function getAdditionalConfigFiles(): array

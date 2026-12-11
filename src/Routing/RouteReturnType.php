@@ -40,8 +40,11 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
         return RoutePatterns::makesARoute($methodReflection->getName());
     }
 
-    public function getTypeFromStaticMethodCall(MethodReflection $methodReflection, StaticCall $methodCall, Scope $scope): ?Type
-    {
+    public function getTypeFromStaticMethodCall(
+        MethodReflection $methodReflection,
+        StaticCall $methodCall,
+        Scope $scope,
+    ): ?Type {
         $patterns = RoutePatterns::of($methodCall, $scope);
         if ($patterns === null || !RoutePatterns::framework()) {
             return null;
@@ -70,7 +73,9 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
         foreach ($named as $name => $type) {
             $shape->setOffsetValueType(
                 new ConstantStringType($name),
-                $type === 'int' ? new IntegerType() : new IntersectionType([new StringType(), new AccessoryNonEmptyStringType()]),
+                $type === 'int'
+                    ? new IntegerType()
+                    : new IntersectionType([new StringType(), new AccessoryNonEmptyStringType()]),
             );
         }
 

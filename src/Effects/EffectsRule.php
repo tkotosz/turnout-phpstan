@@ -40,8 +40,10 @@ final readonly class EffectsRule implements Rule
 
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node->name instanceof Identifier || !in_array($method = $node->name->toString(), self::STEPS, true)
-            || !(new ObjectType(ClassNameCalls::PIPELINE))->isSuperTypeOf($scope->getType($node->var))->yes()) {
+        if (
+            !$node->name instanceof Identifier || !in_array($method = $node->name->toString(), self::STEPS, true)
+            || !(new ObjectType(ClassNameCalls::PIPELINE))->isSuperTypeOf($scope->getType($node->var))->yes()
+        ) {
             return [];
         }
         $given = $node->getArgs()[0]->value ?? null;
@@ -55,12 +57,29 @@ final readonly class EffectsRule implements Rule
         $marked = $this->steps->marked($given, $type, $scope);
         $yields = $this->steps->yieldsEffects($type, $scope);
         if ($marked && !$yields) {
-            return [RuleErrorBuilder::message(sprintf('%s(): %s is marked #[Effects] but declares no generator yielding effects: declare @return \Generator<int, TheEffects, mixed, WhatItGives>.', $method, $what))
-                ->identifier('turnout.effects')->build()];
+            return [
+                RuleErrorBuilder::message(sprintf(
+                    '%s(): %s is marked #[Effects] but declares no generator yielding effects: '
+                    . 'declare @return \Generator<int, TheEffects, mixed, WhatItGives>.',
+                    $method,
+                    $what,
+                ))
+                    ->identifier('turnout.effects')
+                    ->build(),
+            ];
         }
         if (!$marked && $yields) {
-            return [RuleErrorBuilder::message(sprintf('%s(): %s yields effects but is not marked #[Effects]: its generator would be a value and never run.', $method, $what))
-                ->identifier('turnout.effects')->tip('Mark its __invoke() (or the closure) #[Effects].')->build()];
+            return [
+                RuleErrorBuilder::message(sprintf(
+                    '%s(): %s yields effects but is not marked #[Effects]: '
+                    . 'its generator would be a value and never run.',
+                    $method,
+                    $what,
+                ))
+                    ->identifier('turnout.effects')
+                    ->tip('Mark its __invoke() (or the closure) #[Effects].')
+                    ->build(),
+            ];
         }
 
         return [];

@@ -14,6 +14,9 @@ final class EffectsTest extends TestCase
 {
     public function testAMarkAndATypeThatDisagreeAreReportedOnTheirLine(): void
     {
-        PHPStanErrors::assertSame(PHPStanErrors::expected(__DIR__ . '/effects/errors.php'), PHPStanErrors::reported(__DIR__ . '/effects/phpstan.neon'));
+        PHPStanErrors::assertSame(
+            PHPStanErrors::expected(__DIR__ . '/effects/errors.php'),
+            PHPStanErrors::reported(__DIR__ . '/effects/phpstan.neon'),
+        );
     }
 }
