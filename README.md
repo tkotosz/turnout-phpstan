@@ -33,7 +33,8 @@ The library's types are in its own PHPDoc, written with the two general extensio
 It reads a class named for a step as its object (the library's "Steps named by class"):
 
 - A pipeline call given classes by name (`->pipe(SaveUser::class)`, `Pipeline::choose(GetUser::class)`,
-  `Pipeline::all(['user' => GetUser::class])`) is typed as the same call given their objects; a
+  `Pipeline::all(['user' => GetUser::class])`, `Pipeline::answering(ConfirmFromRequest::class, …)`)
+  is typed as the same call given their objects; a
   class that makes a pipeline (its `__invoke()` takes nothing and returns one) as the pipeline its
   `@return` names. The library's own PHPDoc types it, so the types are the ones objects would give.
 - Each class named is checked as its object would be: a step taking something else than what the

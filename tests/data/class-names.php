@@ -63,6 +63,20 @@ final class AnswerNotFoundMade
 }
 
 /** Each call given classes by name has the type of the same call given their objects. */
+/** Answers a request's questions (none here): may throw, so `answering` adds a BrokenPipe. */
+final class RequestAnswers
+{
+    /** @return list<\Turnout\Pipeline\Answer<*>> */
+    public function __invoke(Request $r): array { return []; }
+}
+/** The same, marked NoThrow: `answering` gives what its pipeline gives. */
+#[NoThrow]
+final class QuietAnswers
+{
+    /** @return list<\Turnout\Pipeline\Answer<*>> */
+    public function __invoke(Request $r): array { return []; }
+}
+
 function typed(Users $users): void
 {
     // a step that may throw, then one marked NoThrow
@@ -101,4 +115,9 @@ function typed(Users $users): void
     // validateAll
     assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, array{user: Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, health: Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response}, Turnout\\Pipeline\\BrokenPipe|Turnout\\Pipeline\\Invalid<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\UserNotFound|Turnout\\Pipeline\\NotAccepted>>', Pipeline::validateAll(['user' => (new GetUser())(), 'health' => (new Health())()]));
     assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, array{user: Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, health: Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response}, Turnout\\Pipeline\\BrokenPipe|Turnout\\Pipeline\\Invalid<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\UserNotFound|Turnout\\Pipeline\\NotAccepted>>', Pipeline::validateAll(['user' => GetUser::class, 'health' => (new Health())()]));
+    // answering: what its pipeline gives; a BrokenPipe when what makes the answers may throw
+    assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, *NEVER*>', Pipeline::answering(QuietAnswers::class, Health::class));
+    assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, *NEVER*>', Pipeline::answering(new QuietAnswers(), new Health()));
+    assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, Turnout\\Pipeline\\BrokenPipe>', Pipeline::answering(RequestAnswers::class, Health::class));
+    assertType('Turnout\\Pipeline\\Pipeline<Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Request, Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\Response, Turnout\\PHPStan\\Extension\\Tests\\Data\\ClassNames\\UserNotFound|Turnout\\Pipeline\\BrokenPipe|Turnout\\Pipeline\\NotAccepted>', Pipeline::answering(RequestAnswers::class, GetUser::class));
 }
