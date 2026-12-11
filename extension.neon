@@ -18,6 +18,10 @@ services:
         tags:
             - phpstan.rules.rule
     -
+        class: Turnout\PHPStan\Extension\Parts\PartsReturnType
+        tags:
+            - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+    -
         class: Turnout\PHPStan\Extension\Effects\EffectSteps
     -
         class: Turnout\PHPStan\Extension\Effects\EffectsRule
