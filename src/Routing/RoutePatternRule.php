@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Turnout\PHPStan\Extension\Routing;
 
+use InvalidArgumentException;
 use PhpParser\Node;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\Type\VerbosityLevel;
 
 /**
  * A route made with a constant pattern that is not one (`Route::get('/files/{name}.json')`) is
@@ -38,10 +40,10 @@ final class RoutePatternRule implements Rule
         foreach (RoutePatterns::of($node, $scope) ?? [] as $pattern) {
             try {
                 RoutePatterns::parameters($pattern->getValue());
-            } catch (\InvalidArgumentException $wrong) {
+            } catch (InvalidArgumentException $wrong) {
                 $errors[] = RuleErrorBuilder::message(
-                    "Route pattern {$pattern->describe(\PHPStan\Type\VerbosityLevel::precise())} "
-                    . "is not one: {$wrong->getMessage()}.",
+                    'Route pattern ' . $pattern->describe(VerbosityLevel::precise())
+                    . " is not one: {$wrong->getMessage()}.",
                 )
                     ->identifier('turnout.routePattern')
                     ->build();
