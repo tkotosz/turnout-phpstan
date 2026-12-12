@@ -10,3 +10,4 @@ parameters:
         - tests/class-names
         - tests/effects
         - tests/runs
+        - tests/into
