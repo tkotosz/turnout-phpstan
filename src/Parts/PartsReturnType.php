@@ -12,6 +12,8 @@ use PHPStan\Type\Generic\TemplateType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeTraverser;
 use PHPStan\Type\TypeUtils;
+use PHPStan\Type\ObjectType;
+use PHPStan\Type\ConditionalTypeForParameter;
 use Turnout\PHPStan\Extension\ClassNames\ClassNameCalls;
 
 /**
@@ -55,15 +57,56 @@ final readonly class PartsReturnType implements DynamicStaticMethodReturnTypeExt
         if (!$parts->isConstantArray()->yes() || !$template->getBound()->isSuperTypeOf($parts)->yes()) {
             return null;
         }
-        // the PHPDoc's TParts replaced by the parts' type, then the types it is given to worked out
+        $into = self::into($methodCall, $scope);
+        if ($into === false) {
+            return null;
+        }
+        // the PHPDoc's TParts replaced by the parts' type; `($into is null ? … : …)` settled by the
+        // call (the values by name, or the class named, TInto); then the types worked out
         $returned = TypeTraverser::map(
             $variant->getReturnType(),
-            static fn (Type $type, callable $traverse): Type => $type instanceof TemplateType
-                && $type->getName() === $template->getName()
-                ? $parts
-                : $traverse($type),
+            static function (Type $type, callable $traverse) use ($template, $parts, $into): Type {
+                if ($type instanceof ConditionalTypeForParameter && $type->getParameterName() === '$into') {
+                    return $traverse($into === null ? $type->getIf() : $type->getElse());
+                }
+                if ($type instanceof TemplateType && $type->getName() === $template->getName()) {
+                    return $parts;
+                }
+                if ($type instanceof TemplateType && $type->getName() === 'TInto' && $into !== null) {
+                    return $into;
+                }
+
+                return $traverse($type);
+            },
         );
 
         return TypeUtils::resolveLateResolvableTypes($returned);
+    }
+
+    /**
+     * The class the values are made into: null when `into` is not given (or given null), its
+     * object type when it is a class named as written; false when it can't be read here.
+     */
+    private static function into(StaticCall $call, Scope $scope): Type|false|null
+    {
+        $argument = null;
+        foreach ($call->getArgs() as $position => $arg) {
+            if ($arg->name?->toString() === 'into' || ($arg->name === null && $position === 1)) {
+                $argument = $arg;
+            }
+        }
+        if ($argument === null) {
+            return null;
+        }
+        $type = $scope->getType($argument->value);
+        if ($type->isNull()->yes()) {
+            return null;
+        }
+        $classes = $type->getConstantStrings();
+        if (count($classes) !== 1) {
+            return false;
+        }
+
+        return new ObjectType($classes[0]->getValue());
     }
 }

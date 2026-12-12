@@ -4,4 +4,5 @@ composer.lock
 .phpstan-routes/
 .phpstan-class-names/
 .phpstan-effects/
+.phpstan-into/
 .phpstan-runs/

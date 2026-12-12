@@ -51,6 +51,9 @@ final readonly class ClassNameCalls
     /** Pipeline's constructs, taking pipelines (or parts by name). */
     private const array CONSTRUCTS = ['choose', 'each', 'validateEach', 'all', 'validateAll', 'answering'];
 
+    /** the constructs whose values may be made into a class (`into`), which names no step */
+    private const array INTO = ['all', 'validateAll'];
+
     public function __construct(private ReflectionProvider $reflection)
     {
     }
@@ -100,7 +103,7 @@ final readonly class ClassNameCalls
         ) {
             return null;
         }
-        $args = $this->args($expr->getArgs(), $scope);
+        $args = $this->args($expr->getArgs(), $scope, kept: in_array($method, self::INTO, true) ? 'into' : null);
 
         return $args === null ? null : new Expr\StaticCall($expr->class, $expr->name, $args, $expr->getAttributes());
     }
@@ -115,11 +118,20 @@ final readonly class ClassNameCalls
 
     /**
      * @param array<Arg> $args
+     * @param string|null $kept the parameter left as written: `into`, the class the values are made
+     *     into (the second argument, or named), which is no step
      * @return list<Arg>|null null when none names a class
      */
-    private function args(array $args, Scope $scope): ?array
+    private function args(array $args, Scope $scope, ?string $kept = null): ?array
     {
-        $rewritten = array_map(fn (Arg $arg): Arg => $this->arg($arg, $scope), array_values($args));
+        $rewritten = array_map(
+            fn (Arg $arg, int $position): Arg => $kept !== null
+                && ($arg->name?->toString() === $kept || ($arg->name === null && $position === 1))
+                ? $arg
+                : $this->arg($arg, $scope),
+            array_values($args),
+            array_keys(array_values($args)),
+        );
 
         return $rewritten === array_values($args) ? null : $rewritten;
     }
