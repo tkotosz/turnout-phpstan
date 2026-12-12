@@ -5,7 +5,8 @@
 #   vendor/tkotosz/turnout-phpstan/extension.neon         this file
 # The library's types are in its PHPDoc; what it adds here: steps named by class, typed as the
 # class's __invoke(); a step's #[Effects] mark checked against its type (a generator yielding
-# effects). For the framework (tkotosz/turnout): a route's parameters typed from its
+# effects); the parts of all/validateAll checked against the class they are made into (into:).
+# For the framework (tkotosz/turnout): a route's parameters typed from its
 # pattern, and a wrong pattern reported.
 
 services:
@@ -21,6 +22,10 @@ services:
         class: Turnout\PHPStan\Extension\Parts\PartsReturnType
         tags:
             - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+    -
+        class: Turnout\PHPStan\Extension\Parts\PartsIntoRule
+        tags:
+            - phpstan.rules.rule
     -
         class: Turnout\PHPStan\Extension\Effects\EffectSteps
     -

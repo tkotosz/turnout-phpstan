@@ -14,6 +14,7 @@
     <exclude-pattern>tests/class-names/*</exclude-pattern>
     <exclude-pattern>tests/effects/*</exclude-pattern>
     <exclude-pattern>tests/runs/*</exclude-pattern>
+    <exclude-pattern>tests/into/*</exclude-pattern>
 
     <arg name="colors"/>
     <arg value="sp"/>
