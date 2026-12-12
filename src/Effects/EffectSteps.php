@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Turnout\PHPStan\Extension\Effects;
 
+use Generator;
 use PhpParser\Node\Expr;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\ReflectionProvider;
@@ -61,10 +62,10 @@ final readonly class EffectSteps
     public function yieldsEffects(Type $callable, Scope $scope): bool
     {
         $return = $this->declared($callable, $scope);
-        if ($return === null || !(new ObjectType(\Generator::class))->isSuperTypeOf($return)->yes()) {
+        if ($return === null || !(new ObjectType(Generator::class))->isSuperTypeOf($return)->yes()) {
             return false;
         }
-        $yields = $return->getTemplateType(\Generator::class, 'TValue');
+        $yields = $return->getTemplateType(Generator::class, 'TValue');
 
         return !$yields instanceof NeverType && (new ObjectType(self::EFFECT))->isSuperTypeOf($yields)->yes();
     }

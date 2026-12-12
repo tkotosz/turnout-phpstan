@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Turnout\PHPStan\Extension\Routing;
 
+use InvalidArgumentException;
 use PhpParser\Node\Expr\StaticCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
@@ -66,7 +67,7 @@ final class RouteReturnType implements DynamicStaticMethodReturnTypeExtension
     {
         try {
             $named = RoutePatterns::parameters($pattern->getValue());
-        } catch (\InvalidArgumentException) {
+        } catch (InvalidArgumentException) {
             return null;
         }
         $shape = ConstantArrayTypeBuilder::createEmpty();

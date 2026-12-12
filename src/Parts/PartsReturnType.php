@@ -7,13 +7,13 @@ namespace Turnout\PHPStan\Extension\Parts;
 use PhpParser\Node\Expr\StaticCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
+use PHPStan\Type\ConditionalTypeForParameter;
 use PHPStan\Type\DynamicStaticMethodReturnTypeExtension;
 use PHPStan\Type\Generic\TemplateType;
+use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeTraverser;
 use PHPStan\Type\TypeUtils;
-use PHPStan\Type\ObjectType;
-use PHPStan\Type\ConditionalTypeForParameter;
 use Turnout\PHPStan\Extension\ClassNames\ClassNameCalls;
 
 /**
