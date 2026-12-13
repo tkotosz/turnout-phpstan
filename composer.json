@@ -9,16 +9,6 @@
         "railway-oriented programming"
     ],
     "license": "MIT",
-    "repositories": {
-        "turnout-pipeline": {
-            "type": "path",
-            "url": "../pipeline"
-        },
-        "turnout": {
-            "type": "path",
-            "url": "../turnout"
-        }
-    },
     "require": {
         "php": ">=8.4",
         "phpstan/phpstan": "^2.4",
@@ -29,11 +19,9 @@
         "phpunit/phpunit": "^13.5",
         "slevomat/coding-standard": "^8.32",
         "squizlabs/php_codesniffer": "^4.0",
-        "tkotosz/turnout": "dev-main",
-        "tkotosz/turnout-pipeline": "dev-main"
+        "tkotosz/turnout": "^0.1",
+        "tkotosz/turnout-pipeline": "^0.4"
     },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "Turnout\\PHPStan\\Extension\\": "src/"

@@ -77,14 +77,13 @@ pipeline; an input the pipeline doesn't take, and a class making no pipeline, ar
 ## Development
 
 ```sh
-composer install       # the library and the framework, from the folders beside this one until published
+composer install
 vendor/bin/phpunit     # pipelines, classes named and routes typed with the three extensions; misuse reported; #[Effects] marks checked
 vendor/bin/phpstan analyse
 vendor/bin/phpcs       # code style (PSR-12, classes imported with use); vendor/bin/phpcbf fixes it
 ```
 
-The route tests (the PHPUnit group `framework`) need the framework installed. CI leaves them out
-until the framework's repository is public: `vendor/bin/phpunit --exclude-group framework`.
+The route tests (the PHPUnit group `framework`) run on the framework, a development dependency.
 
 ## License
 
